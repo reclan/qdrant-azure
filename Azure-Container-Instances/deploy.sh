@@ -5,7 +5,7 @@ set -o pipefail
 set -o nounset
 
 # The short name for the Azure region (az account list-locations --query [].name -o tsv)
-LOCATION=northcentralus
+LOCATION=eastus
 DEPLOYMENT_NAME=qdrant-sample-deploy-$(date +%Y%m%d_%H%M%S)
 
 az deployment sub create \

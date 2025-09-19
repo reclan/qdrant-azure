@@ -11,7 +11,9 @@ param containerVolumeMountName string = 'azqdrantvolume'
 param storageFileShareName string = 'aciqdrantshare'
 
 @description('Name of the image to be pulled from Docker Hub.')
-param imageName string = 'qdrant/qdrant:latest'
+param imageName string = 'mcr.microsoft.com/azuredocs/aci-helloworld:latest'
+// param imageName string = 'bcaddev.azurecr.io/qdrant/qdrant:v1.15.4'
+
 
 @description('Memory (in GB) of the container.')
 param containerMemoryGB int = 16
@@ -63,7 +65,10 @@ resource aci 'Microsoft.ContainerInstance/containerGroups@2022-10-01-preview' = 
               port: 6333
               protocol: 'TCP'
             }
-          ]
+            {
+              port: 6334
+              protocol: 'TCP'
+            }          ]
           resources: {
             requests: {
               cpu: containerCpuCore

@@ -45,6 +45,10 @@
                                 {
                                     "protocol": "TCP",
                                     "port": 6333
+                                },
+                                {
+                                    "protocol": "TCP",
+                                    "port": 6334
                                 }
                             ],
                             "environmentVariables": [],
